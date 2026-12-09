@@ -1,0 +1,44 @@
+<style>
+#w-compress{border:1px solid #dde3ea;border-radius:6px;padding:.8rem 1rem .4rem;margin:1rem 0 1.5rem;background:#fff;font-size:15px;line-height:1.55}
+/* compression animation: everything scoped to #w-compress */
+#w-compress{--cp-blue:#2463a6;--cp-green:#1f8f5c;--cp-kick:#f0661a;--cp-res:#8a3107;--cp-ink:var(--ink,#161616);--cp-ink2:var(--ink-2,#5c6067);--cp-rule:var(--rule,#e2e2e2);--cp-panel:#f7f7f5;--cp-bg:var(--bg,#fff);--cp-badge:#ececec;--cp-hull:#e4ebf4}
+#w-compress .cp-bar{display:flex;align-items:flex-start;gap:10px;margin:.2rem 0 .5rem}
+#w-compress .cp-pills{display:flex;flex-wrap:wrap;gap:6px;padding:3px 2px;flex:1;min-width:0}
+#w-compress .cp-pill{position:relative;flex:none;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:5px 12px 5px 7px;border:1px solid var(--cp-rule);border-radius:999px;background:var(--cp-bg);color:var(--cp-ink2);font:13.5px var(--f-ui,system-ui,sans-serif);cursor:pointer;white-space:nowrap}
+#w-compress .cp-pill:hover{color:var(--cp-ink);border-color:#b9bec5}
+#w-compress .cp-n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--cp-badge);font-size:11px;font-weight:600;color:var(--cp-ink2)}
+#w-compress .cp-pill[aria-selected=true]{color:var(--cp-ink);border:1.5px solid var(--cp-ink);font-weight:600}
+#w-compress .cp-pill[aria-selected=true] .cp-n{background:var(--cp-ink);color:var(--cp-bg)}
+#w-compress .cp-pr{position:absolute;left:34px;bottom:5px;height:2px;border-radius:2px;background:var(--cp-kick);width:0}
+#w-compress .cp-pill:focus-visible,#w-compress .cp-pp:focus-visible{outline:2px solid var(--accent,#2a4d70);outline-offset:2px}
+#w-compress .cp-pp{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--cp-rule);background:var(--cp-bg);color:var(--cp-ink);cursor:pointer;display:grid;place-items:center;padding:0}
+#w-compress .cp-pp svg{width:13px;height:13px;fill:currentColor}
+#w-compress .cp-fig{position:relative;height:560px;border-bottom:1px solid var(--cp-rule);overflow:hidden}
+#w-compress .cp-fig>svg{position:absolute;inset:0;width:100%;height:100%}
+#w-compress .cp-labs{position:absolute;inset:0;pointer-events:none}
+#w-compress .cp-lb{position:absolute;left:0;top:0;white-space:nowrap;font:13.5px/1.25 var(--f-ui,system-ui,sans-serif);opacity:0;color:var(--cp-ink);text-shadow:0 0 3px var(--cp-bg),0 0 3px var(--cp-bg),0 0 2px var(--cp-bg)}
+#w-compress mjx-container{color:inherit}
+#w-compress .cp-ttl{font-size:13px;color:var(--cp-ink2)}
+#w-compress .cp-big{font-size:15px;font-weight:600}
+#w-compress .cp-tall{line-height:2}
+#w-compress .cp-num{font-variant-numeric:tabular-nums}
+#w-compress svg text{font-family:var(--f-ui,system-ui,sans-serif);font-size:11.5px;fill:var(--cp-ink2);paint-order:stroke;stroke:var(--cp-bg);stroke-width:3px;stroke-linejoin:round}
+#w-compress .cp-cap{min-height:5.6em;padding:.75rem 0 .3rem;font:15px/1.55 var(--f-ui,system-ui,sans-serif);color:var(--cp-ink)}
+#w-compress .cp-cap b{font-weight:600}
+#w-compress .cp-pills::-webkit-scrollbar{display:none}
+@media (max-width:600px){#w-compress .cp-cap{min-height:9.5em;font-size:14.5px}#w-compress .cp-pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}}
+</style>
+<div class="cp-widget" id="w-compress">
+  <div class="cp-bar">
+    <div class="cp-pills" id="cpPills" role="tablist" aria-label="Animation steps"></div>
+    <button class="cp-pp" id="cpPP" type="button" aria-label="Pause"></button>
+  </div>
+  <div class="cp-fig" id="cpFig"><svg id="cpSvg" role="img" aria-label="Animated figure: 600 objects in the plane are divided into the cells of a grid; each cell's point charge, dipole and quadrupole flash as lobes; each cell is pruned to six weighted objects with the same multipoles; the compressed set then trains as a network next to the full one"></svg><div class="cp-labs" id="cpLabs"></div></div>
+  <div class="cp-cap" id="cpCap" aria-live="polite">
+<div data-n="Clusters"><b>Clusters.</b> A network sees its \(d\) objects \(w_i\in\mathbb R^m\) (the neurons of a layer, or the points of a dataset; here \(d=600\), \(m=2\)) only through a sum, \(f=h\big(\sum_i c_i\,g(w_i)\big)\) with every \(c_i=1\), much as a probe feels charges \(c_i\) placed at the points \(w_i\). Divide the objects into clusters of nearby points: here the 23 occupied cells of a square grid.</div>
+<div data-n="Multipoles" hidden><b>Multipoles.</b> Seen from outside, a cluster \(C\) is summarised by its multipoles about its centre \(o_C\): a point charge \(q_C=\sum_{i\in C}c_i\), a dipole \(\mathbf d_C=\sum_{i\in C}c_i\,(w_i-o_C)\) and a quadrupole \(Q_C=\sum_{i\in C}c_i\,(w_i-o_C)^{\otimes2}\), its moments of order 0, 1 and 2. Expanding \(g\) about \(o_C\), these fix the cluster's share of \(f\) up to an error \(O(r^3)\) in the cluster size \(r\) (Theorems 1 and 3), so they are what the compression keeps.</div>
+<div data-n="Few points" hidden><b>A few points.</b> In each cluster keep only \(N_{2,2}=\binom{2+2}{2}=6\) objects, reweighted so that the charge, dipole and quadrupole stay exactly the same: Algorithm 2 moves the weights \(c_j\ge0\) along a null vector of the moment matrix until one reaches zero, and repeats (Tchakaloff's theorem, Theorem 2). Only the octupole and higher orders change. The 600 objects become 125, and \(f\) changes by \(\mathcal E=8.1\times10^{-5}\), against \(3.8\times10^{-3}\) for a random subset of 125.</div>
+<div data-n="Lottery ticket" hidden><b>Lottery ticket.</b> Read the objects as neurons \((a_i,v_i)\) of \(f(x)=\frac1d\sum_i c_i\,v_i\tanh(a_ix)\) and train. Every neuron follows the same update rule, so the trained network is again a symmetric function of the initial neurons, and compressing at initialisation compresses the whole training run (Theorem 5). Trained on their own, with gradients divided by \(c_j\), the 125 weighted neurons move with their twins in the 600-neuron network (rings), and their test loss stays within 2.5% of the 600-neuron network's at every step. A random subset of 125, reweighted by 600/125, starts 20% higher and stays a few per cent off until late in training.</div>
+  </div>
+</div>
+<script src="{{ base_path }}/assets/js/animations/compression-theory.js"></script>

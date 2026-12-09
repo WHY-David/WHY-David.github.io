@@ -8,6 +8,7 @@ excerpt: "Proves that generic permutation-invariant functions can be compressed 
 date: 2025-10-01
 venue: "International Conference on Learning Representations"
 paperurl: "https://arxiv.org/pdf/2510.00504.pdf"
+animation: compression-theory
 citation: 'Hong-Yi Wang, Di Luo, Tomaso Poggio, Isaac L. Chuang, and Liu Ziyin. &quot;A universal compression theory for lottery ticket hypothesis and neural scaling laws.&quot; <i>International Conference on Learning Representations</i>, pp. 115846-115871 (2026).'
 ---
 
